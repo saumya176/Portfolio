@@ -460,7 +460,7 @@ header.scrolled {
 /* --- PROJECTS SECTION --- */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
     align-items: stretch;
 }
@@ -469,26 +469,30 @@ header.scrolled {
     display: flex;
     flex-direction: column;
     height: 100%;
+    padding: 1.75rem;
 }
 
 .project-info {
     flex: 1;
     display: flex;
     flex-direction: column;
+    overflow-wrap: break-word;
 }
 
 .project-info h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
+    font-size: 1.28rem;
+    line-height: 1.35;
+    min-height: calc(1.28rem * 1.35 * 2);
+    margin-bottom: 0.9rem;
     color: var(--text-main);
     font-weight: 700;
 }
 
 .project-info p {
     color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
-    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
 }
 
 .project-features {
@@ -498,32 +502,40 @@ header.scrolled {
 
 .project-features li {
     font-size: 0.9rem;
+    line-height: 1.55;
     color: var(--text-muted);
     margin-bottom: 0.6rem;
     display: flex;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.55rem;
+}
+
+.project-features li:last-child {
+    margin-bottom: 0;
 }
 
 .project-features i {
     color: var(--primary);
-    font-size: 1rem;
-    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
 }
 
 .tech-stack {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 1.5rem;
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: 0.5rem;
 }
 
 .tech-stack span {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
-    padding: 0.3rem 0.8rem;
+    padding: 0.3rem 0.75rem;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--secondary);
     font-weight: 500;
 }
@@ -844,6 +856,14 @@ footer {
     .contact-wrapper {
         grid-template-columns: 1fr;
     }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-info h3 {
+        min-height: auto;
+    }
 }
 
 @media (max-width: 768px) {
@@ -919,5 +939,9 @@ footer {
     
     .timeline-item {
         padding-left: 2rem;
+    }
+
+    .project-card {
+        padding: 1.4rem;
     }
 }
