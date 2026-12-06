@@ -124,4 +124,50 @@ window.addEventListener('scroll', reveal);
 // Trigger once on load to show elements initially in viewport
 reveal();
 
+// --- COPY DEMO CREDENTIALS ---
+function copyTextFallback(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return copied;
+}
+
+document.querySelectorAll('.copy-btn').forEach(button => {
+    let resetTimer = null;
+
+    button.addEventListener('click', async () => {
+        const value = button.getAttribute('data-copy');
+        if (!value) return;
+
+        let success = false;
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(value);
+                success = true;
+            } catch {
+                success = copyTextFallback(value);
+            }
+        } else {
+            success = copyTextFallback(value);
+        }
+
+        if (!success) return;
+
+        if (resetTimer) clearTimeout(resetTimer);
+        button.classList.add('copied');
+        button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>Copied</span>';
+
+        resetTimer = setTimeout(() => {
+            button.classList.remove('copied');
+            button.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i><span>Copy</span>';
+        }, 1800);
+    });
+});
+
 

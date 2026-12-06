@@ -427,13 +427,32 @@ header.scrolled {
 }
 
 /* --- SKILLS SECTION --- */
+.skills-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+.skill-category-title {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1.15rem;
+}
+
 .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.25rem;
 }
 
 .skill-card {
+    flex: 0 1 155px;
+    min-width: 135px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -538,6 +557,133 @@ header.scrolled {
     font-size: 0.78rem;
     color: var(--secondary);
     font-weight: 500;
+}
+
+.project-actions {
+    margin-top: 1.25rem;
+}
+
+.project-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.78rem 1.4rem;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.project-btn i {
+    font-size: 0.85rem;
+    transition: transform 0.25s ease;
+}
+
+.project-btn:hover i {
+    transform: translate(2px, -2px);
+}
+
+.demo-credentials {
+    margin-top: 1rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-color);
+}
+
+.demo-credentials-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+}
+
+.demo-badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(79, 70, 229, 0.16);
+    color: #a5b4fc;
+    border: 1px solid rgba(79, 70, 229, 0.32);
+}
+
+.demo-scope {
+    font-size: 0.72rem;
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+.project-info .demo-credentials-intro {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+}
+
+.credential-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.55rem;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 0.4rem;
+}
+
+.credential-row:last-child {
+    margin-bottom: 0;
+}
+
+.credential-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    min-width: 56px;
+    flex-shrink: 0;
+}
+
+.credential-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--text-main);
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    font-family: var(--font-main);
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.copy-btn:hover {
+    color: var(--text-main);
+    border-color: var(--primary);
+    background: rgba(79, 70, 229, 0.15);
+}
+
+.copy-btn.copied {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.12);
 }
 
 /* --- EDUCATION SECTION --- */
@@ -943,5 +1089,19 @@ footer {
 
     .project-card {
         padding: 1.4rem;
+    }
+
+    .skill-card {
+        flex: 1 1 125px;
+        max-width: 165px;
+        padding: 1.25rem;
+    }
+
+    .credential-row {
+        flex-wrap: wrap;
+    }
+
+    .credential-label {
+        min-width: auto;
     }
 }
